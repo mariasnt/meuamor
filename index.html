@@ -8,17 +8,14 @@
 
     <style>
         /* =========================
-           BASE — VERMELHO E BRANCO
+           BASE — VERMELHO SÓLIDO & DETALHES EM BRANCO
         ========================== */
 
         :root {
-            --vermelho-escuro: #7a0c1b;
-            --vermelho: #b5172e;
-            --vermelho-claro: #e63946;
+            --vermelho: #9e1124;
+            --vermelho-ativo: #730816;
             --branco: #ffffff;
-            --neve: #fff8f8;
-            --borda: #f3c6cc;
-            --sombra: rgba(122, 12, 27, 0.14);
+            --sombra: rgba(0, 0, 0, 0.22);
         }
 
         * {
@@ -29,8 +26,8 @@
 
         body {
             font-family: "Georgia", serif;
-            background: linear-gradient(180deg, var(--vermelho-escuro) 0%, var(--vermelho) 38%, var(--neve) 100%);
-            color: var(--vermelho-escuro);
+            background-color: var(--vermelho);
+            color: var(--branco);
             min-height: 100vh;
             width: 1200px;
             margin: 0 auto;
@@ -42,21 +39,21 @@
         ========================== */
 
         header {
-            background: var(--branco);
+            background-color: var(--vermelho);
             text-align: center;
-            padding: 46px 24px 36px;
-            border-bottom: 4px solid var(--vermelho);
+            padding: 44px 24px 34px;
+            border-bottom: 2px solid var(--branco);
         }
 
         header h1 {
             font-size: 38px;
-            color: var(--vermelho-escuro);
+            color: var(--branco);
             margin-bottom: 10px;
         }
 
         header p {
             font-size: 18px;
-            color: var(--vermelho);
+            color: var(--branco);
             font-style: italic;
         }
 
@@ -68,7 +65,7 @@
             position: sticky;
             top: 0;
             z-index: 10;
-            background: var(--vermelho-escuro);
+            background-color: var(--vermelho);
             padding: 14px 16px;
             border-bottom: 2px solid var(--branco);
         }
@@ -82,8 +79,8 @@
         }
 
         .menu button {
-            background: var(--branco);
-            color: var(--vermelho-escuro);
+            background-color: var(--vermelho);
+            color: var(--branco);
             border: 2px solid var(--branco);
             border-radius: 999px;
             padding: 11px 22px;
@@ -96,9 +93,8 @@
 
         .menu button:hover,
         .menu button.ativo {
-            background: var(--vermelho-claro);
-            color: var(--branco);
-            border-color: var(--branco);
+            background-color: var(--branco);
+            color: var(--vermelho);
         }
 
         /* =========================
@@ -109,6 +105,7 @@
             width: 1100px;
             margin: 0 auto;
             padding: 36px 20px 60px;
+            background-color: var(--vermelho);
         }
 
         .aba {
@@ -120,17 +117,17 @@
         }
 
         .cartao {
-            background: var(--branco);
-            border: 2px solid var(--borda);
+            background-color: var(--vermelho);
+            border: 2px solid var(--branco);
             border-radius: 24px;
             padding: 36px;
-            box-shadow: 0 12px 28px var(--sombra);
+            box-shadow: 0 10px 24px var(--sombra);
         }
 
         h2 {
             text-align: center;
             font-size: 32px;
-            color: var(--vermelho-escuro);
+            color: var(--branco);
             margin-bottom: 24px;
         }
 
@@ -153,13 +150,13 @@
             margin: 0 auto 24px;
             font-size: 20px;
             line-height: 1.7;
-            color: var(--vermelho-escuro);
+            color: var(--branco);
         }
 
         .selo-natal {
             display: inline-block;
-            background: var(--vermelho);
-            color: var(--branco);
+            background-color: var(--branco);
+            color: var(--vermelho);
             padding: 12px 28px;
             border-radius: 999px;
             font-size: 18px;
@@ -178,15 +175,14 @@
         }
 
         .lista-porques li {
-            background: var(--neve);
-            border: 1.5px solid var(--borda);
-            border-left: 5px solid var(--vermelho);
+            background-color: var(--vermelho);
+            border: 2px solid var(--branco);
             border-radius: 16px;
             padding: 20px;
             text-align: center;
             font-size: 17px;
             font-weight: bold;
-            color: var(--vermelho-escuro);
+            color: var(--branco);
         }
 
         /* =========================
@@ -200,8 +196,8 @@
         }
 
         .mes {
-            background: var(--neve);
-            border: 1.5px solid var(--borda);
+            background-color: var(--vermelho);
+            border: 2px solid var(--branco);
             border-radius: 16px;
             padding: 12px;
             text-align: center;
@@ -212,6 +208,7 @@
             height: 220px;
             object-fit: cover;
             border-radius: 12px;
+            border: 2px solid var(--branco);
             display: block;
         }
 
@@ -219,7 +216,7 @@
             margin-top: 10px;
             font-size: 15px;
             font-weight: bold;
-            color: var(--vermelho-escuro);
+            color: var(--branco);
         }
 
         /* =========================
@@ -233,8 +230,8 @@
         }
 
         .buque {
-            background: var(--neve);
-            border: 1.5px solid var(--borda);
+            background-color: var(--vermelho);
+            border: 2px solid var(--branco);
             border-radius: 16px;
             padding: 12px;
             overflow: hidden;
@@ -245,6 +242,7 @@
             height: 240px;
             object-fit: cover;
             border-radius: 12px;
+            border: 2px solid var(--branco);
             display: block;
         }
 
@@ -262,7 +260,7 @@
             margin: 0 auto 24px;
             border-radius: 50%;
             overflow: hidden;
-            border: 5px solid var(--vermelho);
+            border: 4px solid var(--branco);
             animation: girar 12s linear infinite;
         }
 
