@@ -32,17 +32,18 @@
             width: 1200px;
             margin: 0 auto;
             overflow-x: hidden;
+            isolation: isolate;
         }
 
         /* =========================
-           CHUVA DE CORAÇÕES BRANCOS
+           CHUVA DE CORAÇÕES BRANCOS (SÓ NO FUNDO)
         ========================== */
 
         .chuva-coracoes {
             position: fixed;
             inset: 0;
             pointer-events: none;
-            z-index: 20;
+            z-index: -1;
             overflow: hidden;
         }
 
@@ -50,10 +51,10 @@
             position: absolute;
             top: -40px;
             color: var(--branco);
-            opacity: 0.85;
+            opacity: 0.35;
             user-select: none;
             animation: cair-coracao linear infinite;
-            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.14));
         }
 
         @keyframes cair-coracao {
@@ -61,14 +62,14 @@
                 transform: translateY(-40px) translateX(0) rotate(0deg);
                 opacity: 0;
             }
-            10% {
-                opacity: 0.85;
+            12% {
+                opacity: 0.35;
             }
             50% {
                 transform: translateY(50vh) translateX(18px) rotate(12deg);
             }
-            90% {
-                opacity: 0.85;
+            88% {
+                opacity: 0.35;
             }
             100% {
                 transform: translateY(108vh) translateX(-16px) rotate(-12deg);
@@ -544,7 +545,7 @@
             window.scrollTo(0, 0);
         }
 
-        // Chuva contínua de corações brancos (♡ / 🤍)
+        // Chuva de corações brancos restrita ao fundo
         (function criarChuvaDeCoracoes() {
             const container = document.getElementById('chuva-coracoes');
             if (!container) return;
@@ -560,7 +561,7 @@
                 coracao.style.fontSize = (14 + Math.random() * 18).toFixed(0) + 'px';
                 coracao.style.animationDuration = (6 + Math.random() * 7).toFixed(2) + 's';
                 coracao.style.animationDelay = (-Math.random() * 10).toFixed(2) + 's';
-                coracao.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+                coracao.style.opacity = (0.18 + Math.random() * 0.22).toFixed(2);
                 container.appendChild(coracao);
             }
         })();
