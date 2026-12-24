@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brenda (minha) Paixão 🎄</title>
+    <title>Mayrlla Brenda🎄</title>
 
     <style>
         /* =========================
@@ -164,25 +164,43 @@
         }
 
         /* =========================
-           PORQUÊS
+           CARTA DE DECLARAÇÃO
         ========================== */
 
-        .lista-porques {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
+        .carta-declaracao {
+            max-width: 820px;
+            margin: 0 auto;
+            border: 2px solid var(--branco);
+            border-radius: 20px;
+            padding: 28px;
+            background-color: var(--vermelho);
         }
 
-        .lista-porques li {
-            background-color: var(--vermelho);
-            border: 2px solid var(--branco);
-            border-radius: 16px;
-            padding: 20px;
-            text-align: center;
+        .carta-campo {
+            display: block;
             font-size: 17px;
             font-weight: bold;
             color: var(--branco);
+            margin-bottom: 10px;
+        }
+
+        .carta-texto {
+            width: 100%;
+            min-height: 320px;
+            resize: vertical;
+            border: 2px solid var(--branco);
+            border-radius: 16px;
+            background-color: var(--vermelho-ativo);
+            color: var(--branco);
+            font-family: "Georgia", serif;
+            font-size: 18px;
+            line-height: 1.8;
+            padding: 20px;
+            outline: none;
+        }
+
+        .carta-texto:focus {
+            background-color: var(--vermelho);
         }
 
         /* =========================
@@ -345,7 +363,15 @@
                 padding: 20px 14px;
             }
 
-            .lista-porques,
+            .carta-declaracao {
+                padding: 18px;
+            }
+
+            .carta-texto {
+                min-height: 240px;
+                font-size: 16px;
+            }
+
             .meses,
             .buques {
                 grid-template-columns: 1fr;
@@ -378,14 +404,14 @@
 
 <body>
     <header>
-        <h1>Mayrlla Brenda Paixão 🎄</h1>
-        <p>Nosso Natal de Amor 🤍</p>
+        <h1>Mayrlla (minha) Paixão 🎄</h1>
+        <p>Nosso Natal de Amor 💝</p>
     </header>
 
     <nav>
         <ul class="menu">
             <li><button class="botao ativo" onclick="abrirAba('inicio', this)">Início 🎄</button></li>
-            <li><button class="botao" onclick="abrirAba('porques', this)">Meus porquês 💌</button></li>
+            <li><button class="botao" onclick="abrirAba('carta', this)">Carta de declaração 💌</button></li>
             <li><button class="botao" onclick="abrirAba('momentos', this)">Nossos momentos 📸</button></li>
             <li><button class="botao" onclick="abrirAba('buques', this)">Buquês 🌹</button></li>
             <li><button class="botao" onclick="abrirAba('musica', this)">Nossa música 🎶</button></li>
@@ -396,7 +422,7 @@
         <section id="inicio" class="aba ativa">
             <div class="cartao inicio">
                 <div class="simbolo">🎄❤️</div>
-                <h2>Feliz 10 meses! Os 303 dias mais felizes da minha vida!</h2>
+                <h2>Os 303 dias mais felizes da minha vida!</h2>
                 <p class="mensagem">
                     Fui mil vezes mais feliz esse ano por ter você ao meu lado, e nesse fim de ano sou grata por poder passar contigo.
                 </p>
@@ -404,20 +430,13 @@
             </div>
         </section>
 
-        <section id="porques" class="aba">
+        <section id="carta" class="aba">
             <div class="cartao">
-                <h2>Meus porquês ❤️</h2>
-                <ul class="lista-porques">
-                    <li>Sua voz</li>
-                    <li>Seu sorriso</li>
-                    <li>Sua risada</li>
-                    <li>Seu cabelo</li>
-                    <li>Seu cheiro</li>
-                    <li>Seu carinho</li>
-                    <li>Seu chamego</li>
-                    <li>Seus beijos</li>
-                    <li>Seu cuidado</li>
-                </ul>
+                <h2>Minha razão</h2>
+                <div class="carta-declaracao">
+                    <label class="carta-campo" for="texto-carta">Meu Bem, eu sei que em sua cabeça devem passar milhões de coisas, mas saiba que você é a <strong>razão da minha vida</strong>, é por você que eu desejo melhorar e conquistas as coisas. É <strong>você</strong> quem ilumina meus dias e me faz acordar mais feliz. Foi seu amor, que nos pequenos detalhes, me fez ser melhor. É você quem eu procuro nos meus dias tristes, nos dias alegres, é o seu abraço que eu quero em todos esses momentos, e são nos seus beijos que eu penso todas as noites. Não duvide nunca do meu amor por ti, e nem pense que meu passado é melhor do que tudo que construímos, pois você é a mulher que eu amo hoje e que desejo amor pelo resto dos meus dias nesse mundo. Eu amo tanto você, que nem mil bancos de dados teriam capacidade suficiente para armazenar todo o meu amor.</label>
+                    <textarea id="texto-carta" class="carta-texto" aria-label="Carta de declaração"></textarea>
+                </div>
             </div>
         </section>
 
