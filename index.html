@@ -4,12 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mayrlla Brenda Paixão 🎄💙</title>
+    <title>Mayrlla Brenda Paixão 🎄</title>
 
     <style>
         /* =========================
-           CONFIGURAÇÕES GERAIS (NATALINO & ROMÂNTICO)
+           BASE — VERMELHO E BRANCO
         ========================== */
+
+        :root {
+            --vermelho-escuro: #7a0c1b;
+            --vermelho: #b5172e;
+            --vermelho-claro: #e63946;
+            --branco: #ffffff;
+            --neve: #fff8f8;
+            --borda: #f3c6cc;
+            --sombra: rgba(122, 12, 27, 0.14);
+        }
 
         * {
             margin: 0;
@@ -17,78 +27,14 @@
             box-sizing: border-box;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
             font-family: "Georgia", serif;
-            background: radial-gradient(circle at top, #1b4332 0%, #0d2818 55%, #07160e 100%);
-            color: #fdf6e7;
+            background: linear-gradient(180deg, var(--vermelho-escuro) 0%, var(--vermelho) 38%, var(--neve) 100%);
+            color: var(--vermelho-escuro);
             min-height: 100vh;
             width: 1200px;
             margin: 0 auto;
-            position: relative;
             overflow-x: hidden;
-        }
-
-        /* Luzinhas natalinas no topo */
-        .luzes-natal {
-            position: relative;
-            z-index: 5;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 20px 0;
-            background: rgba(10, 28, 18, 0.85);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-        }
-
-        .lampada {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            animation: piscar 1.8s infinite alternate;
-        }
-
-        .lampada:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 0 10px #ff4d6d; }
-        .lampada:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 10px #ffd166; animation-delay: 0.4s; }
-        .lampada:nth-child(4n+3) { background: #90caf9; box-shadow: 0 0 10px #90caf9; animation-delay: 0.8s; }
-        .lampada:nth-child(4n+4) { background: #fff8e7; box-shadow: 0 0 10px #fff8e7; animation-delay: 1.2s; }
-
-        @keyframes piscar {
-            from { opacity: 0.35; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1.15); }
-        }
-
-        /* Flocos de neve */
-        .neve {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .floco {
-            position: absolute;
-            top: -20px;
-            color: rgba(255, 255, 255, 0.78);
-            font-size: 16px;
-            animation: nevar linear infinite;
-            text-shadow: 0 0 6px rgba(187, 222, 251, 0.6);
-        }
-
-        @keyframes nevar {
-            0% {
-                transform: translateY(-20px) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            15% { opacity: 0.9; }
-            85% { opacity: 0.9; }
-            100% {
-                transform: translateY(105vh) translateX(40px) rotate(360deg);
-                opacity: 0;
-            }
         }
 
         /* =========================
@@ -96,25 +42,21 @@
         ========================== */
 
         header {
-            position: relative;
-            z-index: 2;
+            background: var(--branco);
             text-align: center;
-            padding: 45px 20px 32px;
-            background: linear-gradient(135deg, rgba(128, 14, 30, 0.95), rgba(27, 67, 50, 0.95), rgba(21, 101, 192, 0.75));
-            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
-            border-bottom: 2px solid #d4af37;
+            padding: 46px 24px 36px;
+            border-bottom: 4px solid var(--vermelho);
         }
 
         header h1 {
-            color: #fff8e7;
             font-size: 38px;
+            color: var(--vermelho-escuro);
             margin-bottom: 10px;
-            text-shadow: 0 2px 12px rgba(212, 175, 55, 0.55);
         }
 
         header p {
             font-size: 18px;
-            color: #ffe5ec;
+            color: var(--vermelho);
             font-style: italic;
         }
 
@@ -126,41 +68,37 @@
             position: sticky;
             top: 0;
             z-index: 10;
-            background: rgba(16, 42, 29, 0.94);
-            backdrop-filter: blur(8px);
-            padding: 15px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+            background: var(--vermelho-escuro);
+            padding: 14px 16px;
+            border-bottom: 2px solid var(--branco);
         }
 
         .menu {
             display: flex;
             justify-content: center;
-            gap: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
             list-style: none;
         }
 
         .menu button {
-            border: 1px solid rgba(212, 175, 55, 0.7);
-            background: linear-gradient(145deg, #fff8f0, #e3f2fd);
-            color: #7a1122;
-            padding: 12px 20px;
-            border-radius: 25px;
-            cursor: pointer;
+            background: var(--branco);
+            color: var(--vermelho-escuro);
+            border: 2px solid var(--branco);
+            border-radius: 999px;
+            padding: 11px 22px;
             font-family: inherit;
             font-size: 15px;
             font-weight: bold;
-            transition: 0.3s;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         .menu button:hover,
         .menu button.ativo {
-            background: linear-gradient(135deg, #c9184a, #1565c0);
-            color: #fffdf7;
-            border-color: #ffd166;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(255, 209, 102, 0.35);
+            background: var(--vermelho-claro);
+            color: var(--branco);
+            border-color: var(--branco);
         }
 
         /* =========================
@@ -168,60 +106,32 @@
         ========================== */
 
         main {
-            position: relative;
-            z-index: 1;
             width: 1100px;
-            margin: auto;
-            padding: 35px 20px;
+            margin: 0 auto;
+            padding: 36px 20px 60px;
         }
 
         .aba {
             display: none;
-            animation: aparecer 0.6s ease;
         }
 
         .aba.ativa {
             display: block;
         }
 
-        @keyframes aparecer {
-            from {
-                opacity: 0;
-                transform: translateY(15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         .cartao {
-            background: linear-gradient(160deg, rgba(255, 250, 244, 0.94), rgba(232, 244, 253, 0.92));
-            border: 2px solid #d4af37;
-            border-radius: 25px;
-            padding: 35px;
-            margin-bottom: 25px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(201, 24, 74, 0.15);
-            backdrop-filter: blur(6px);
+            background: var(--branco);
+            border: 2px solid var(--borda);
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 12px 28px var(--sombra);
         }
 
         h2 {
-            color: #800e1e;
             text-align: center;
-            margin-bottom: 22px;
             font-size: 32px;
-            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
-        }
-
-        h3 {
-            color: #1b4332;
-            margin-bottom: 10px;
-        }
-
-        p {
-            line-height: 1.7;
-            font-size: 17px;
-            color: #1d3557;
+            color: var(--vermelho-escuro);
+            margin-bottom: 24px;
         }
 
         /* =========================
@@ -230,43 +140,30 @@
 
         .inicio {
             text-align: center;
-            padding: 40px 20px;
+            padding: 32px 16px;
         }
 
-        .inicio .coracao-grande {
-            font-size: 64px;
-            margin-bottom: 10px;
-            animation: pulsar 1.6s infinite;
-        }
-
-        @keyframes pulsar {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.14); }
-        }
-
-        .inicio h2 {
-            font-size: 36px;
-            margin-top: 8px;
+        .inicio .simbolo {
+            font-size: 56px;
+            margin-bottom: 14px;
         }
 
         .inicio .mensagem {
-            max-width: 720px;
-            margin: 20px auto;
+            max-width: 700px;
+            margin: 0 auto 24px;
             font-size: 20px;
-            color: #2b2d42;
+            line-height: 1.7;
+            color: var(--vermelho-escuro);
         }
 
-        .data {
+        .selo-natal {
             display: inline-block;
-            background: linear-gradient(135deg, #a4133c, #1565c0);
-            border: 1px solid #ffd166;
+            background: var(--vermelho);
+            color: var(--branco);
             padding: 12px 28px;
-            border-radius: 25px;
-            margin-top: 15px;
-            color: #fffdf7;
-            font-weight: bold;
+            border-radius: 999px;
             font-size: 18px;
-            box-shadow: 0 6px 18px rgba(164, 19, 60, 0.35);
+            font-weight: bold;
         }
 
         /* =========================
@@ -277,60 +174,52 @@
             list-style: none;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            gap: 18px;
         }
 
         .lista-porques li {
-            background: linear-gradient(145deg, #fff5f7, #e3f2fd);
-            border: 1px solid #d4af37;
-            padding: 22px;
-            border-radius: 18px;
+            background: var(--neve);
+            border: 1.5px solid var(--borda);
+            border-left: 5px solid var(--vermelho);
+            border-radius: 16px;
+            padding: 20px;
             text-align: center;
             font-size: 17px;
-            color: #7a1122;
-            font-weight: 600;
-            transition: 0.3s;
-            box-shadow: 0 5px 14px rgba(128, 14, 30, 0.12);
-        }
-
-        .lista-porques li:hover {
-            transform: translateY(-4px) scale(1.03);
-            background: linear-gradient(145deg, #ffe5ec, #bbdefb);
+            font-weight: bold;
+            color: var(--vermelho-escuro);
         }
 
         /* =========================
-           MESES DE NAMORO
+           MOMENTOS
         ========================== */
 
         .meses {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
+            gap: 16px;
         }
 
         .mes {
-            background: linear-gradient(145deg, #ffffff, #fff5f7);
-            border: 1px solid #d4af37;
+            background: var(--neve);
+            border: 1.5px solid var(--borda);
             border-radius: 16px;
-            padding: 10px;
+            padding: 12px;
             text-align: center;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
         }
 
         .mes img {
             width: 100%;
-            height: 210px;
+            height: 220px;
             object-fit: cover;
             border-radius: 12px;
-            border: 1px solid rgba(212, 175, 55, 0.4);
+            display: block;
         }
 
         .mes p {
+            margin-top: 10px;
             font-size: 15px;
             font-weight: bold;
-            color: #7a1122;
-            line-height: 1.35;
-            margin-top: 10px;
+            color: var(--vermelho-escuro);
         }
 
         /* =========================
@@ -340,36 +229,27 @@
         .buques {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-            width: 100%;
+            gap: 16px;
         }
 
         .buque {
-            background: linear-gradient(145deg, #ffffff, #f1f8e9);
-            border: 1px solid #d4af37;
+            background: var(--neve);
+            border: 1.5px solid var(--borda);
             border-radius: 16px;
-            padding: 10px;
-            text-align: center;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-            transition: 0.3s;
+            padding: 12px;
             overflow: hidden;
         }
 
-        .buque:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 26px rgba(164, 19, 60, 0.25);
-        }
-
         .buque img {
-            display: block;
             width: 100%;
-            height: 230px;
+            height: 240px;
             object-fit: cover;
             border-radius: 12px;
+            display: block;
         }
 
         /* =========================
-           NOSSA MÚSICA
+           MÚSICA
         ========================== */
 
         .musica {
@@ -379,16 +259,11 @@
         .disco {
             width: 220px;
             height: 220px;
-            margin: 20px auto;
+            margin: 0 auto 24px;
             border-radius: 50%;
             overflow: hidden;
-            border: 4px solid #d4af37;
-            background: linear-gradient(145deg, #800e1e, #1565c0);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 12px 28px rgba(128, 14, 30, 0.4);
-            animation: girar 8s linear infinite;
+            border: 5px solid var(--vermelho);
+            animation: girar 12s linear infinite;
         }
 
         .disco img {
@@ -404,7 +279,6 @@
         }
 
         .musica-player {
-            margin-top: 25px;
             display: flex;
             justify-content: center;
         }
@@ -414,58 +288,32 @@
         ========================== */
 
         @media (max-width: 1000px) {
-            body {
-                width: 100%;
-                margin: 0;
-            }
-
+            body,
             main {
                 width: 100%;
-                padding: 25px 20px;
-            }
-
-            .menu {
-                flex-wrap: wrap;
             }
         }
 
         @media (max-width: 600px) {
-            body {
-                width: 100%;
-                min-width: 0;
-            }
-
             header {
-                padding: 30px 15px 25px;
+                padding: 32px 16px 26px;
             }
 
             header h1 {
                 font-size: 28px;
             }
 
-            nav {
-                padding: 10px;
-            }
-
             .menu {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
-                gap: 8px;
-            }
-
-            .menu button {
-                width: 100%;
-                padding: 10px 8px;
-                font-size: 13px;
             }
 
             main {
-                width: 100%;
-                padding: 20px 12px;
+                padding: 20px 12px 40px;
             }
 
             .cartao {
-                padding: 20px 15px;
+                padding: 20px 14px;
             }
 
             .lista-porques,
@@ -479,7 +327,7 @@
             }
 
             .buque img {
-                height: 350px;
+                height: 340px;
             }
 
             .musica-player audio {
@@ -490,221 +338,93 @@
 </head>
 
 <body>
-    <!-- FLOCOS DE NEVE -->
-    <div class="neve" id="neve" aria-hidden="true"></div>
-
-    <!-- LUZINHAS NATALINAS -->
-    <div class="luzes-natal" aria-hidden="true">
-        <span class="lampada"></span><span class="lampada"></span><span class="lampada"></span><span class="lampada"></span>
-        <span class="lampada"></span><span class="lampada"></span><span class="lampada"></span><span class="lampada"></span>
-        <span class="lampada"></span><span class="lampada"></span><span class="lampada"></span><span class="lampada"></span>
-        <span class="lampada"></span><span class="lampada"></span><span class="lampada"></span><span class="lampada"></span>
-    </div>
-
-    <!-- CABEÇALHO -->
     <header>
-        <h1>Mayrlla Brenda Paixão 🎄💙</h1>
-        <p>Nosso Natal iluminado pelo amor ✨</p>
+        <h1>Mayrlla Brenda Paixão 🎄</h1>
+        <p>Nosso Natal em vermelho e branco 🤍</p>
     </header>
 
-    <!-- MENU DE NAVEGAÇÃO -->
     <nav>
         <ul class="menu">
-            <li>
-                <button class="botao ativo" onclick="abrirAba('inicio', this)">
-                    Início 🎄
-                </button>
-            </li>
-            <li>
-                <button class="botao" onclick="abrirAba('porques', this)">
-                    Meus porquês 💌
-                </button>
-            </li>
-            <li>
-                <button class="botao" onclick="abrirAba('momentos', this)">
-                    Nossos momentos 📸
-                </button>
-            </li>
-            <li>
-                <button class="botao" onclick="abrirAba('buques', this)">
-                    Buquês 🌹
-                </button>
-            </li>
-            <li>
-                <button class="botao" onclick="abrirAba('musica', this)">
-                    Nossa música 🎶
-                </button>
-            </li>
+            <li><button class="botao ativo" onclick="abrirAba('inicio', this)">Início 🎄</button></li>
+            <li><button class="botao" onclick="abrirAba('porques', this)">Meus porquês 💌</button></li>
+            <li><button class="botao" onclick="abrirAba('momentos', this)">Nossos momentos 📸</button></li>
+            <li><button class="botao" onclick="abrirAba('buques', this)">Buquês 🌹</button></li>
+            <li><button class="botao" onclick="abrirAba('musica', this)">Nossa música 🎶</button></li>
         </ul>
     </nav>
 
     <main>
-        <!-- =========================
-             INÍCIO
-        ========================== -->
         <section id="inicio" class="aba ativa">
             <div class="cartao inicio">
-                <div class="coracao-grande">🎄❤️</div>
+                <div class="simbolo">🎄❤️</div>
                 <h2>Só para te lembrar que eu amo você!</h2>
                 <p class="mensagem">
-                    Entre luzes, presentes e sonhos de Natal, o meu maior presente continua sendo você. Sou mais feliz ao seu lado 🤍✨
+                    Sou mais feliz ao seu lado em cada estação — e neste Natal, você continua sendo o meu lugar favorito.
                 </p>
-                <div class="data">
-                    ❄️ 7 meses de nós • Feliz Natal, meu amor 🎁
-                </div>
+                <div class="selo-natal">7 meses de nós • Feliz Natal</div>
             </div>
         </section>
 
-        <!-- =========================
-             MEUS PORQUÊS
-        ========================== -->
         <section id="porques" class="aba">
             <div class="cartao">
-                <h2>Meus porquês ✨💙</h2>
-
+                <h2>Meus porquês ❤️</h2>
                 <ul class="lista-porques">
-                    <li>Sua voz 💘</li>
-                    <li>Seu sorriso 💘</li>
-                    <li>Sua risada 💘</li>
-                    <li>Seu cabelo 💘</li>
-                    <li>Seu cheiro 💘</li>
-                    <li>Seu carinho 💘</li>
-                    <li>Seu chamego 💘</li>
-                    <li>Seus beijos 💘</li>
-                    <li>Seu cuidado 💘</li>
+                    <li>Sua voz</li>
+                    <li>Seu sorriso</li>
+                    <li>Sua risada</li>
+                    <li>Seu cabelo</li>
+                    <li>Seu cheiro</li>
+                    <li>Seu carinho</li>
+                    <li>Seu chamego</li>
+                    <li>Seus beijos</li>
+                    <li>Seu cuidado</li>
                 </ul>
             </div>
         </section>
 
-        <!-- =========================
-             FOTOS DE CADA MÊS DE NAMORO
-        ========================== -->
         <section id="momentos" class="aba">
             <div class="cartao">
-                <h2>Nossos momentos 📸❄️</h2>
-
+                <h2>Nossos momentos 📸</h2>
                 <div class="meses">
-                    <div class="mes">
-                        <img src="pedinamoro.jpg" alt="Nosso primeiro momento">
-                        <p>Pedido de Namoro</p>
-                    </div>
-
-                    <div class="mes">
-                        <img src="festajunina.jpeg" alt="Momento especial">
-                        <p>Festa Junina</p>
-                    </div>
-
-                    <div class="mes">
-                        <img src="igreja.jpeg" alt="Momentos inesquecíveis">
-                        <p>Missa - Paixão de Cristo</p>
-                    </div>
-
-                    <div class="mes">
-                        <img src="sobrinha.jpeg" alt="Mais um momento">
-                        <p>Conhecendo minhas sobrinhas</p>
-                    </div>
-
-                    <div class="mes">
-                        <img src="eventofamilia.jpeg" alt="Nossas risadas">
-                        <p>Aniversário da Bruna</p>
-                    </div>
-
-                    <div class="mes">
-                        <img src="familiamayrlla.jpeg" alt="Nossas risadas">
-                        <p>Sua família e eu</p>
-                    </div>
-
-                    <div class="mes">
-                        <img src="eventofamilia2.jpeg" alt="Um momento especial">
-                        <p>Aniversário das gêmeas</p>
-                    </div>
-
-                    <div class="mes">
-                        <img src="primeraparque.jpeg" alt="Até aqui, nós duas">
-                        <p>Andando no carrinho de bate-bate</p>
-                    </div>
-
-                    <div class="mes">
-                        <img src="milkshake.jpg" alt="Até aqui, nós duas">
-                        <p>MilkShake</p>
-                    </div>
-
-                    <div class="mes">
-                        <img src="anvmayrlla.jpg" alt="Até aqui, nós duas">
-                        <p>Seu aniversário</p>
-                    </div>
-
-                    <div class="mes">
-                        <img src="dormirprimeravez.jpeg" alt="Até aqui, nós duas">
-                        <p>Dormindo Juntas</p>
-                    </div>
-
-                    <div class="mes">
-                        <img src="primeirafoto.jpeg" alt="Até aqui, nós duas">
-                        <p>Primeira foto</p>
-                    </div>
+                    <div class="mes"><img src="pedinamoro.jpg" alt="Pedido de Namoro"><p>Pedido de Namoro</p></div>
+                    <div class="mes"><img src="festajunina.jpeg" alt="Festa Junina"><p>Festa Junina</p></div>
+                    <div class="mes"><img src="igreja.jpeg" alt="Missa - Paixão de Cristo"><p>Missa - Paixão de Cristo</p></div>
+                    <div class="mes"><img src="sobrinha.jpeg" alt="Conhecendo minhas sobrinhas"><p>Conhecendo minhas sobrinhas</p></div>
+                    <div class="mes"><img src="eventofamilia.jpeg" alt="Aniversário da Bruna"><p>Aniversário da Bruna</p></div>
+                    <div class="mes"><img src="familiamayrlla.jpeg" alt="Sua família e eu"><p>Sua família e eu</p></div>
+                    <div class="mes"><img src="eventofamilia2.jpeg" alt="Aniversário das gêmeas"><p>Aniversário das gêmeas</p></div>
+                    <div class="mes"><img src="primeraparque.jpeg" alt="Andando no carrinho de bate-bate"><p>Andando no carrinho de bate-bate</p></div>
+                    <div class="mes"><img src="milkshake.jpg" alt="MilkShake"><p>MilkShake</p></div>
+                    <div class="mes"><img src="anvmayrlla.jpg" alt="Seu aniversário"><p>Seu aniversário</p></div>
+                    <div class="mes"><img src="dormirprimeravez.jpeg" alt="Dormindo Juntas"><p>Dormindo Juntas</p></div>
+                    <div class="mes"><img src="primeirafoto.jpeg" alt="Primeira foto"><p>Primeira foto</p></div>
                 </div>
             </div>
         </section>
 
-        <!-- =========================
-             BUQUÊS
-        ========================== -->
         <section id="buques" class="aba">
             <div class="cartao">
-                <h2>Nosso jardim de inverno 🌹🎄</h2>
-
+                <h2>Nosso jardim 🌹</h2>
                 <div class="buques">
-                    <div class="buque">
-                        <img src="bqmayrlla1.jpg" alt="Buquê para Mayrlla">
-                    </div>
-
-                    <div class="buque">
-                        <img src="bqjuntas.jpg" alt="Buquê juntas">
-                    </div>
-
-                    <div class="buque">
-                        <img src="bqrita1.jpg" alt="Buquê da Rita">
-                    </div>
-
-                    <div class="buque">
-                        <img src="bqmayrllaa.jpg" alt="Buquê para Mayrlla">
-                    </div>
-
-                    <div class="buque">
-                        <img src="bqritaaa.jpg" alt="Buquê da Rita">
-                    </div>
-
-                    <div class="buque">
-                        <img src="brmayrlla2.jpg" alt="Buquê para Mayrlla">
-                    </div>
-
-                    <div class="buque">
-                        <img src="bqritalirios.jpg" alt="Buquê de lírios">
-                    </div>
-
-                    <div class="buque">
-                        <img src="bqmiranha.PNG" alt="Buquê">
-                    </div>
-
-                    <div class="buque">
-                        <img src="ritarosa.PNG" alt="Rosa para Rita">
-                    </div>
+                    <div class="buque"><img src="bqmayrlla1.jpg" alt="Buquê para Mayrlla"></div>
+                    <div class="buque"><img src="bqjuntas.jpg" alt="Buquê juntas"></div>
+                    <div class="buque"><img src="bqrita1.jpg" alt="Buquê da Rita"></div>
+                    <div class="buque"><img src="bqmayrllaa.jpg" alt="Buquê para Mayrlla"></div>
+                    <div class="buque"><img src="bqritaaa.jpg" alt="Buquê da Rita"></div>
+                    <div class="buque"><img src="brmayrlla2.jpg" alt="Buquê para Mayrlla"></div>
+                    <div class="buque"><img src="bqritalirios.jpg" alt="Buquê de lírios"></div>
+                    <div class="buque"><img src="bqmiranha.PNG" alt="Buquê"></div>
+                    <div class="buque"><img src="ritarosa.PNG" alt="Rosa para Rita"></div>
                 </div>
             </div>
         </section>
 
-        <!-- =========================
-             NOSSA MÚSICA
-        ========================== -->
         <section id="musica" class="aba">
             <div class="cartao musica">
-                <h2>Nossa Música 🎶✨</h2>
-
+                <h2>Nossa Música 🎶</h2>
                 <div class="disco">
-                    <img src="geleiraokk.jpg" alt="capa albúm">
+                    <img src="geleiraokk.jpg" alt="Capa do álbum">
                 </div>
-
                 <div class="musica-player">
                     <audio controls>
                         <source src="ANAVITÓRIA, Jorge & Mateus - Geleira do tempo (letra) - ANAVITÓRIA (youtube).mp3" type="audio/mpeg">
@@ -714,33 +434,14 @@
         </section>
     </main>
 
-    <!-- JAVASCRIPT -->
     <script>
-        function abrirAba(nomeAba, elementoBotao) {
-            const abas = document.querySelectorAll('.aba');
-            abas.forEach(aba => aba.classList.remove('ativa'));
-
-            const botoes = document.querySelectorAll('.menu .botao');
-            botoes.forEach(botao => botao.classList.remove('ativo'));
+        function abrirAba(nomeAba, botaoClicado) {
+            document.querySelectorAll('.aba').forEach(aba => aba.classList.remove('ativa'));
+            document.querySelectorAll('.menu .botao').forEach(botao => botao.classList.remove('ativo'));
 
             document.getElementById(nomeAba).classList.add('ativa');
-            elementoBotao.classList.add('ativo');
-
+            botaoClicado.classList.add('ativo');
             window.scrollTo(0, 0);
-        }
-
-        // Gera flocos de neve suaves
-        const containerNeve = document.getElementById('neve');
-        const simbolos = ['❄', '✦', '·'];
-        for (let i = 0; i < 36; i++) {
-            const floco = document.createElement('span');
-            floco.className = 'floco';
-            floco.textContent = simbolos[i % simbolos.length];
-            floco.style.left = Math.random() * 100 + '%';
-            floco.style.fontSize = (12 + Math.random() * 12) + 'px';
-            floco.style.animationDuration = (7 + Math.random() * 8) + 's';
-            floco.style.animationDelay = (Math.random() * 6) + 's';
-            containerNeve.appendChild(floco);
         }
     </script>
 </body>
