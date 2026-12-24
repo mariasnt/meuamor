@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mayrlla Brenda Paixão 🎄</title>
+    <title>Brenda (minha) Paixão 🎄</title>
 
     <style>
         /* =========================
@@ -104,7 +104,7 @@
         main {
             width: 1100px;
             margin: 0 auto;
-            padding: 36px 20px 60px;
+            padding: 36px 20px 36px;
             background-color: var(--vermelho);
         }
 
@@ -282,12 +282,43 @@
         }
 
         /* =========================
+           DECORAÇÃO NATALINA EMBAIXO
+        ========================== */
+
+        footer.rodape-natal {
+            width: 1100px;
+            margin: 0 auto 40px;
+            padding: 22px 24px;
+            border-top: 2px solid var(--branco);
+            border-bottom: 2px solid var(--branco);
+            text-align: center;
+            background-color: var(--vermelho);
+        }
+
+        .faixa-simbolos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .legenda-natal {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--branco);
+            letter-spacing: 0.4px;
+        }
+
+        /* =========================
            RESPONSIVIDADE
         ========================== */
 
         @media (max-width: 1000px) {
             body,
-            main {
+            main,
+            footer.rodape-natal {
                 width: 100%;
             }
         }
@@ -307,7 +338,7 @@
             }
 
             main {
-                padding: 20px 12px 40px;
+                padding: 20px 12px 28px;
             }
 
             .cartao {
@@ -330,6 +361,16 @@
 
             .musica-player audio {
                 width: 100%;
+            }
+
+            footer.rodape-natal {
+                padding: 18px 12px;
+                margin-bottom: 28px;
+            }
+
+            .faixa-simbolos {
+                gap: 14px;
+                font-size: 26px;
             }
         }
     </style>
@@ -355,11 +396,11 @@
         <section id="inicio" class="aba ativa">
             <div class="cartao inicio">
                 <div class="simbolo">🎄❤️</div>
-                <h2>Feliz 10 meses! Os 303 dias mais felizes da minha vida! </h2>
+                <h2>Feliz 10 meses! Os 303 dias mais felizes da minha vida!</h2>
                 <p class="mensagem">
                     Fui mil vezes mais feliz esse ano por ter você ao meu lado, e nesse fim de ano sou grata por poder passar contigo.
                 </p>
-                <div class="selo-natal">7 meses de nós • Feliz Natal</div>
+                <div class="selo-natal">10 meses de nós • Feliz Natal</div>
             </div>
         </section>
 
@@ -431,6 +472,19 @@
             </div>
         </section>
     </main>
+
+    <footer class="rodape-natal" aria-label="Decoração de Natal">
+        <div class="faixa-simbolos">
+            <span>🎄</span>
+            <span>🎅</span>
+            <span>🎁</span>
+            <span>❄️</span>
+            <span>🕯️</span>
+            <span>🔔</span>
+            <span>🎄</span>
+        </div>
+        <p class="legenda-natal">Feliz Natal, meu amor • 303 dias ao seu lado</p>
+    </footer>
 
     <script>
         function abrirAba(nomeAba, botaoClicado) {
