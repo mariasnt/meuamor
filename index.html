@@ -562,4 +562,24 @@
         // Chuva de corações brancos restrita ao fundo
         (function criarChuvaDeCoracoes() {
             const container = document.getElementById('chuva-coracoes');
-            if (!container) return
+            if (!container) return;
+
+            const quantidade = 32;
+            const simbolos = ['🤍', '♡'];
+
+            for (let i = 0; i < quantidade; i++) {
+                const coracao = document.createElement('span');
+                coracao.className = 'coracao-caindo';
+                coracao.textContent = simbolos[i % simbolos.length];
+                coracao.style.left = (Math.random() * 100).toFixed(2) + '%';
+                coracao.style.fontSize = (14 + Math.random() * 18).toFixed(0) + 'px';
+                coracao.style.animationDuration = (6 + Math.random() * 7).toFixed(2) + 's';
+                coracao.style.animationDelay = (-Math.random() * 10).toFixed(2) + 's';
+                coracao.style.opacity = (0.18 + Math.random() * 0.22).toFixed(2);
+                container.appendChild(coracao);
+            }
+        })();
+    </script>
+</body>
+
+</html>
